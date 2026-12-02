@@ -1,0 +1,144 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react"],
+  "jsPlugins": ["./oxlint/ocelescope.mjs"],
+  "categories": {
+    "correctness": "off"
+  },
+  "ignorePatterns": ["**/dist/**"],
+  "rules": {
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "func-style": ["error", "expression"],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@ocelescope/*/**", "!@ocelescope/*/styles.css"],
+            "message": "Import a workspace package through its entry point, not its internals."
+          }
+        ]
+      }
+    ],
+    "ocelescope/no-narrating-comments": "error",
+    "typescript/no-floating-promises": "warn",
+    "typescript/no-misused-promises": "warn",
+    "typescript/switch-exhaustiveness-check": "warn",
+    "react/exhaustive-deps": "warn",
+    "react/rules-of-hooks": "warn",
+    "react/set-state-in-effect": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["modules/**", "packages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@ocelescope/discovery",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/exploration",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/filter",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/log-overview",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/management",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/plugin",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/variants",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@ocelescope/*/**", "!@ocelescope/*/styles.css"],
+                "message": "Import a workspace package through its entry point, not its internals."
+              },
+              {
+                "group": ["*.css", "**/*.css", "!./**", "!../**"],
+                "message": "Packages and modules do not import CSS. Import library styles once in app/pages/_app.tsx (see #258)."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "setTimeout",
+            "message": "Use the @mantine/hooks timers (useDebouncedValue, useDebouncedCallback, useTimeout) instead of a hand-written one."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/core/**", "packages/resources/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@ocelescope/discovery",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/exploration",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/filter",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/log-overview",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/management",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/plugin",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/variants",
+                "message": "Only the app composes feature modules. Packages and modules must not import one."
+              },
+              {
+                "name": "@ocelescope/plugin-components",
+                "message": "core and resources sit below plugin-components."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@ocelescope/*/**", "!@ocelescope/*/styles.css"],
+                "message": "Import a workspace package through its entry point, not its internals."
+              },
+              {
+                "group": ["*.css", "**/*.css", "!./**", "!../**"],
+                "message": "Packages and modules do not import CSS. Import library styles once in app/pages/_app.tsx (see #258)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
