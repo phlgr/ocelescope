@@ -1,0 +1,3 @@
+import "@xyflow/react/dist/style.css";
+
+export const slop = 1;

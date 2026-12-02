@@ -1,0 +1,74 @@
+[
+  {
+    "id": "interface",
+    "rejection": "The codebase uses type aliases. Its 25 interfaces were all in colleague code.",
+    "fixture": "interface.ts.txt",
+    "plantAt": "src/frontend/packages/core/src/__slop__/interface.ts",
+    "gate": "oxlint",
+    "expect": "typescript(consistent-type-definitions)"
+  },
+  {
+    "id": "function-declaration",
+    "rejection": "Functions and components are arrow functions. The 11 declarations were all in colleague code.",
+    "fixture": "function-declaration.ts.txt",
+    "plantAt": "src/frontend/packages/core/src/__slop__/function-declaration.ts",
+    "gate": "oxlint",
+    "expect": "eslint(func-style)"
+  },
+  {
+    "id": "library-css",
+    "rejection": "Packages do not import library CSS. grkmr moved it to the app in #258 after review on #95.",
+    "fixture": "library-css.ts.txt",
+    "plantAt": "src/frontend/packages/resources/src/__slop__/library-css.ts",
+    "gate": "oxlint",
+    "expect": "eslint(no-restricted-imports)"
+  },
+  {
+    "id": "feature-module-import",
+    "rejection": "Only the app composes feature modules. A package that imports one builds a second system beside the first, as discovery did before #428.",
+    "fixture": "feature-module-import.ts.txt",
+    "plantAt": "src/frontend/packages/core/src/__slop__/feature-module-import.ts",
+    "gate": "oxlint",
+    "expect": "eslint(no-restricted-imports)"
+  },
+  {
+    "id": "deep-import",
+    "rejection": "Workspace packages are used through their entry point, never their internals.",
+    "fixture": "deep-import.ts.txt",
+    "plantAt": "src/frontend/modules/filter/src/__slop__/deep-import.ts",
+    "gate": "oxlint",
+    "expect": "eslint(no-restricted-imports)"
+  },
+  {
+    "id": "hand-written-timer",
+    "rejection": "Use the @mantine/hooks timers. grkmr asked for useDebouncedCallback on #95.",
+    "fixture": "hand-written-timer.ts.txt",
+    "plantAt": "src/frontend/packages/core/src/__slop__/hand-written-timer.ts",
+    "gate": "oxlint",
+    "expect": "eslint(no-restricted-globals)"
+  },
+  {
+    "id": "narrating-comment",
+    "rejection": "Comments say why. A comment that restates the next line is noise.",
+    "fixture": "narrating-comment.ts.txt",
+    "plantAt": "src/frontend/packages/core/src/__slop__/narrating-comment.ts",
+    "gate": "oxlint",
+    "expect": "ocelescope(no-narrating-comments)"
+  },
+  {
+    "id": "library-imports-backend",
+    "rejection": "The ocelescope library stays small and knows nothing about the backend. #428 moved the discovery registry out of it.",
+    "fixture": "library-imports-backend.py.txt",
+    "plantAt": "src/ocelescope/src/ocelescope/__slop__/__init__.py",
+    "gate": "import-linter",
+    "expect": "ocelescope library < backend < modules"
+  },
+  {
+    "id": "module-cross-import",
+    "rejection": "Backend modules extend the backend, not each other.",
+    "fixture": "module-cross-import.py.txt",
+    "plantAt": "src/backend/modules/ocelescope-module-plugin/src/ocelescope_module_plugin/__slop__/__init__.py",
+    "gate": "import-linter",
+    "expect": "plugin and ocel modules stay independent"
+  }
+]
