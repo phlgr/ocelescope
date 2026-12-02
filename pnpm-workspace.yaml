@@ -88,6 +88,5 @@ ignoredBuiltDependencies:
   - esbuild
   - sharp
 
-# Our own packages are consumed right after publishing.
 minimumReleaseAgeExclude:
   - "@ocelescope/*"
