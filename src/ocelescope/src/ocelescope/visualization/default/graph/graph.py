@@ -97,7 +97,7 @@ class GraphNode(AnnotatedElement):
     x: float | None = None
     y: float | None = None
     border_color: str | None = None
-    style: NodeStyle = NodeStyle()
+    style: NodeStyle = Field(default_factory=NodeStyle)
     label_pos: Literal["top", "center", "bottom"] = "center"
 
     rank: Literal["source", "sink"] | int | None = None
@@ -128,7 +128,7 @@ class GraphEdge(AnnotatedElement):
     target: str
     color: str | None = None
     label: str | None = None
-    style: EdgeStyle = EdgeStyle()
+    style: EdgeStyle = Field(default_factory=EdgeStyle)
     start_arrow: EdgeArrow = None
     end_arrow: EdgeArrow = None
     start_label: str | None = None

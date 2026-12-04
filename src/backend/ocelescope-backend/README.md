@@ -29,7 +29,7 @@ ocelescope-backend --help
 
 The backend discovers modules through the `ocelescope_backend.modules` entry
 point group. Installing a module package (for example
-[`ocelescope-module-ocelot`](../modules/ocelescope-module-ocelot)) makes it
+[`ocelescope-module-ocelot`](https://pypi.org/project/ocelescope-module-ocelot/)) makes it
 available to the host automatically.
 
 ## About

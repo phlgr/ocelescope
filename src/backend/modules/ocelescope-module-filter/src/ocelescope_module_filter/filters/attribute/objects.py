@@ -14,6 +14,7 @@ from ocelescope.ocel.view.step import Step
 from ocelescope.util.sql import ident, literal
 from ocelescope_module_ocel.util.selectors import FirstValue, ValueSelector
 from ocelescope_module_ocel.util.sql import in_list
+from pydantic import Field
 
 from ocelescope_module_filter.filters.attribute.conditions import (
     AttributeCondition,
@@ -23,7 +24,7 @@ from ocelescope_module_filter.filters.attribute.sql import Mode
 
 
 class ObjectAttributeCondition(AttributeCondition):
-    value: ValueSelector = FirstValue()
+    value: ValueSelector = Field(default_factory=FirstValue)
 
 
 class ObjectAttributeFilter(BaseFilter):

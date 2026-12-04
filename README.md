@@ -76,27 +76,7 @@ To update dependencies later (e.g. after pulling), run `pnpm run sync`.
 
 ## ▶️ Development Scripts
 
-Common tasks are exposed as `pnpm` scripts at the repository root.
-
-| Command                 | Description                                                      |
-| ----------------------- | ---------------------------------------------------------------- |
-| `pnpm run dev:docs`     | Launch documentation locally (MkDocs) with live reload           |
-| `pnpm run api:sync`     | Generate OpenAPI spec and rebuild the frontend API client        |
-| `pnpm run dev:backend`  | Run the FastAPI dev server (uvicorn) with auto-reload            |
-| `pnpm run dev:frontend` | Run the app dev server                                           |
-| `pnpm run dev:app`      | Run backend + app dev servers together                           |
-| `pnpm run dev:deps`     | Run dev servers for all frontend packages **except** the app     |
-| `pnpm run docker:up`    | Build and run the production stack (`docker-compose.yml`)        |
-| `pnpm run docker:down`  | Stop containers (`docker compose down`)                          |
-| `pnpm run lint`         | Lint backend (ruff) + frontend (oxlint, Stylelint)               |
-| `pnpm run format`       | Format backend (ruff) + frontend (oxfmt)                         |
-| `pnpm run notebook`     | Launch JupyterLab in `notebooks/` (via `uv`) with `jupyter-ruff` |
-
-To see all available scripts:
-
-```sh
-pnpm run
-```
+Common tasks are `pnpm` scripts in the root `package.json`. Run `pnpm run` to list them.
 
 ---
 

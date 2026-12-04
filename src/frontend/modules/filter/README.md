@@ -31,14 +31,6 @@ export default {
 } satisfies OcelescopeConfig;
 ```
 
-This module's date filters rely on the Mantine dates stylesheet. Add
-`@mantine/dates` to your app's `dependencies` and import its styles once in
-your app entry point (`pages/_app.tsx`), after `@mantine/core/styles.css`:
-
-```tsx
-import "@mantine/dates/styles.css";
-```
-
 ## About
 
 Part of [Ocelescope](https://github.com/promi4s/ocelescope), a framework for

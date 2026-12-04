@@ -38,6 +38,10 @@ jobs:
               - '**/pyproject.toml'
               - 'uv.lock'
               - '.python-version'
+              - 'tests/**'
+              - '**/*.md'
+              - 'pnpm-workspace.yaml'
+              - '**/package.json'
             backend:
               - '.github/**'
               - 'src/backend/**'
@@ -72,7 +76,7 @@ jobs:
           - check: ruff format
             run: uv run ruff format --check --diff .
           - check: ty
-            run: uv run ty check ./src/
+            run: uv run ty check ./src/ ./tests/ ./scripts/
           - check: import layers
             run: uv run lint-imports
           - check: pytest
@@ -123,6 +127,8 @@ jobs:
           node: "true"
       - name: Generate API client and build packages
         run: pnpm run api:sync
+      - name: Fail if a committed OpenAPI spec is stale
+        run: git diff --exit-code -- '*openapi.json'
       - name: Pack build output
         run: |
           git ls-files --others --ignored --exclude-standard src/frontend \

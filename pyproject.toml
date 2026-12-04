@@ -65,7 +65,7 @@ type = "independence"
 modules = ["ocelescope_module_plugin", "ocelescope_module_ocel"]
 
 [tool.pytest]
-testpaths = ["src/ocelescope/tests"]
+testpaths = ["src/ocelescope/tests", "tests"]
 pythonpath = ["src/ocelescope/tests"]
 addopts = ["--import-mode=importlib"]
 strict = true

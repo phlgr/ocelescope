@@ -14,13 +14,13 @@ it renders the Ocelescope-specific `x-ui-meta` field types: OCEL selects
 ## Installation
 
 ```bash
-pnpm add @ocelescope/plugin-form
+pnpm add @ocelescope/plugin-components
 ```
 
 ## Usage
 
 ```tsx
-import { PluginForm } from "@ocelescope/plugin-form";
+import { PluginForm } from "@ocelescope/plugin-components";
 
 const [config, setConfig] = useState({});
 

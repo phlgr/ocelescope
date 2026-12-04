@@ -21,11 +21,15 @@ case "$rel" in
     [ -x node_modules/.bin/stylelint ] || exit 0
     gate node_modules/.bin/stylelint --quiet "$rel"
     ;;
-  src/*.py)
+  src/*.py | tests/*.py | scripts/*.py)
     [ -d .venv ] || exit 0
     gate uv run --no-sync ruff check --no-fix --quiet "$rel"
     gate uv run --no-sync ty check --quiet "$rel"
     gate uv run --no-sync lint-imports
+    ;;
+  *.md)
+    [ -d .venv ] || exit 0
+    gate uv run --no-sync pytest -q -p no:cacheprovider tests/house_rules/test_docs.py
     ;;
 esac
 

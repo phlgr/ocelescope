@@ -1,8 +1,7 @@
 # @ocelescope/api-base
 
 Generated, type-safe client and React Query hooks for the Ocelescope **base**
-backend API.
-[Orval](https://orval.dev/).
+backend API, generated with [Orval](https://orval.dev/).
 
 ## Installation
 
@@ -13,7 +12,7 @@ pnpm add @ocelescope/api-base
 ## Usage
 
 ```ts
-import {} from /* hooks and client */ "@ocelescope/api-base";
+import { useUpload, useLogout } from "@ocelescope/api-base";
 ```
 
 ## About
