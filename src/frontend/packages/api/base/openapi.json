@@ -1259,11 +1259,7 @@
             "title": "Label"
           },
           "style": {
-            "$ref": "#/components/schemas/EdgeStyle",
-            "default": {
-              "dashed": false,
-              "bold": false
-            }
+            "$ref": "#/components/schemas/EdgeStyle"
           },
           "start_arrow": {
             "anyOf": [
@@ -1476,10 +1472,7 @@
             "title": "Border Color"
           },
           "style": {
-            "$ref": "#/components/schemas/NodeStyle",
-            "default": {
-              "double_border": false
-            }
+            "$ref": "#/components/schemas/NodeStyle"
           },
           "label_pos": {
             "type": "string",

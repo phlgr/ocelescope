@@ -776,9 +776,6 @@
               }
             ],
             "title": "Value",
-            "default": {
-              "kind": "first"
-            },
             "discriminator": {
               "propertyName": "kind",
               "mapping": {

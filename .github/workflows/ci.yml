@@ -140,6 +140,8 @@ jobs:
           node: "true"
       - name: Generate API client and build packages
         run: pnpm run api:sync
+      - name: Fail if a committed OpenAPI spec is stale
+        run: git diff --exit-code -- '*openapi.json'
       - name: Pack build output
         run: |
           git ls-files --others --ignored --exclude-standard src/frontend \
