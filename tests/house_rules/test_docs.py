@@ -107,7 +107,10 @@ def _module(base: Path) -> Path | None:
     return None
 
 
-def _exports(entry: Path, seen: set[Path] | None = None) -> set[str]:
+def _exports(entry: Path, seen: set[Path] | None = None) -> set[str] | None:
+    """The names ``entry`` exports, or None when a re-exported module is not
+    on disk (a generated client before ``pnpm run api:sync``) and the list
+    is therefore unknown."""
     seen = seen if seen is not None else set()
     if entry in seen:
         return set()
@@ -121,8 +124,12 @@ def _exports(entry: Path, seen: set[Path] | None = None) -> set[str]:
                 names.add(item.split(" as ")[-1].strip())
     for target in _EXPORT_STAR.findall(text):
         module = _module(entry.parent / target)
-        if module is not None:
-            names |= _exports(module, seen)
+        if module is None:
+            return None
+        nested = _exports(module, seen)
+        if nested is None:
+            return None
+        names |= nested
     return names
 
 
@@ -175,6 +182,8 @@ def test_named_imports_exist(doc: Path) -> None:
             if directory is None:
                 continue
             exported = _exports(directory / "src" / "index.ts")
+            if exported is None:
+                continue
             for name in names.split(","):
                 name = name.strip().removeprefix("type ").split(" as ")[0].strip()
                 if name and name not in exported:
