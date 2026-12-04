@@ -27,6 +27,10 @@ case "$rel" in
     gate uv run --no-sync ty check --quiet "$rel"
     gate uv run --no-sync lint-imports
     ;;
+  *.md)
+    [ -d .venv ] || exit 0
+    gate uv run --no-sync pytest -q -p no:cacheprovider tests/house_rules/test_docs.py
+    ;;
 esac
 
 [ -z "$findings" ] && exit 0

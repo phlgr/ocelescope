@@ -18,40 +18,7 @@ If you want to contribute code/docs, please follow GitHub’s fork → branch �
 
 Fork: <https://github.com/promi4s/ocelescope/fork>
 
-### Branch naming
-
-Use:
-
-`<type>/<short-description>`
-
-Types: `fix`, `feat`, `docs`, `chore`, `ci`
-
-Examples:
-
-- `fix/plugin-runner-crash`
-- `feat/add-filter-preset-dropdown`
-- `docs/update-plugin-environment-docs`
-
-### PR titles
-
-We use gitmoji in **PR titles only**: <https://gitmoji.dev/>
-
-Format:
-
-`<gitmoji> <short description>`
-
-Examples:
-
-- 🐛 Fix plugin runner crash on missing metadata
-- ✨ Add filter preset dropdown
-- 📝 Update plugin environment documentation
-
-### What to include in a PR
-
-- Summary (what changed and why)
-- Link to the issue (or `Closes #123`)
-- How to test (steps/commands)
-- Screenshots/logs if it changes UI or runtime behavior
+CI checks the branch name and the gitmoji PR title (`scripts/check_pr.py`), and the PR template asks for the rest.
 
 ### Before you open a PR
 

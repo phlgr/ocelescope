@@ -13,7 +13,7 @@
     "lint:imports": "uv run lint-imports",
     "lint": "pnpm run lint:backend && pnpm run lint:frontend",
     "typecheck:frontend": "pnpm -r --if-present run typecheck",
-    "typecheck:backend": "uv run ty check ./src/",
+    "typecheck:backend": "uv run ty check ./src/ ./tests/ ./scripts/",
     "typecheck": "pnpm run typecheck:backend && pnpm run typecheck:frontend",
     "format:frontend": "oxfmt",
     "format:backend": "uv run ruff format ./src/",

@@ -38,6 +38,10 @@ jobs:
               - '**/pyproject.toml'
               - 'uv.lock'
               - '.python-version'
+              - 'tests/**'
+              - '**/*.md'
+              - 'pnpm-workspace.yaml'
+              - '**/package.json'
             backend:
               - '.github/**'
               - 'src/backend/**'
@@ -58,6 +62,19 @@ jobs:
               - '**/*.yml'
               - '**/*.yaml'
 
+  pull-request:
+    name: Branch and title
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_pr.py
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+
   python:
     name: Python / ${{ matrix.check }}
     needs: changes
@@ -72,7 +89,7 @@ jobs:
           - check: ruff format
             run: uv run ruff format --check --diff .
           - check: ty
-            run: uv run ty check ./src/
+            run: uv run ty check ./src/ ./tests/ ./scripts/
           - check: import layers
             run: uv run lint-imports
           - check: pytest
@@ -159,6 +176,7 @@ jobs:
   ci:
     name: CI
     needs:
+      - pull-request
       - python
       - node
       - build

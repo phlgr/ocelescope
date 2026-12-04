@@ -87,9 +87,4 @@ When the maintainer leaves a review comment that this skill missed, add it under
 
 ## Learned patterns
 
-### Pydantic model defaults use `default_factory`
-
-- Confidence: candidate
-- Flag when: a pydantic field defaults to a model instance, as in `style: NodeStyle = NodeStyle()`.
-- Do not flag when: the default is a `PrivateAttr()` or an immutable value.
-- Source: #95. The maintainer asked for `default_factory` on model defaults, just to be safe, even where pydantic copies the default.
+None yet.
